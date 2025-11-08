@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>simple-jewels.com | Modern Minimal Jewelry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f7f6f9;
+      --bg-soft: #ffffff;
+      --accent: #f0bcd4; /* blush pink */
+      --accent-soft: #f8dbe7;
+      --accent-2: #c9d6ff; /* cool lilac */
+      --text-main: #1f1f23;
+      --text-soft: #6f6f7a;
+      --border-soft: rgba(0,0,0,0.06);
+      --radius-xl: 24px;
+      --radius-full: 999px;
+      --shadow-soft: 0 14px 55px rgba(15, 23, 42, 0.10);
+      --transition-fast: 0.25s ease;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", -sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top left, #fdf2ff, #f7f6f9);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 0;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Floating glow background blobs */
+    .blob {
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.22;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .blob.blob-1 {
+      background: var(--accent-soft);
+      top: -80px;
+      left: -40px;
+      animation: float 18s infinite alternate;
+    }
+
+    .blob.blob-2 {
+      background: var(--accent-2);
+      top: 40%;
+      right: -80px;
+      animation: float 22s infinite alternate-reverse;
+    }
+
+    @keyframes float {
+      0% { transform: translate3d(0,0,0); }
+      100% { transform: translate3d(30px, -30px, 0); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.96), rgba(247,246,249,0.96));
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text span:first-child {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .brand-text span:last-child {
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--text-soft);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      border-color: var(--accent-soft);
+      color: var(--text-main);
+      background: #ffffffcc;
+    }
+
+    .cart-button {
+      position: relative;
+      border-radius: var(--radius-full);
+      padding: 7px 16px;
+      border: 1px solid var(--accent-soft);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(148, 163, 253, 0.16);
+      transition: var(--transition-fast);
+    }
+
+    .cart-button:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+      gap: 26px;
+      align-items: center;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px 4px 4px;
+      border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--accent-soft);
+      font-size: 10px;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+      box-shadow: 0 10px 30px rgba(148, 163, 253, 0.08);
+    }
+
+    .hero-label span.icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: 0.01em;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(to right, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: var(--text-soft);
+      max-width: 480px;
+      margin-bottom: 14px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      padding: 9px 20px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(148, 163, 253, 0.22);
+    }
+
+    .btn-ghost {
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(0,0,0,0.06);
+      background: rgba(255,255,255,0.92);
+      font-size: 11px;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: #fff;
+      color: var(--text-main);
+      box-shadow: 0 8px 22px rgba(15,23,42,0.06);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 9px;
+      color: var(--text-soft);
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 16px 14px;
+      background: radial-gradient(circle at top, #ffffff, #f7f6f9);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+
+    .hero-card-title {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .hero-card-main {
+      font-size: 19px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .hero-card-main span.sub {
+      font-size: 9px;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hero-pill {
+      padding: 4px 9px;
+      font-size: 8px;
+      border-radius: var(--radius-full);
+      background: rgba(248,219,231,0.7);
+      color: #7b6072;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      font-size: 8px;
+      background: rgba(201,214,255,0.96);
+      color: #374151;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-badge span.icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px 40px;
+    }
+
+    section {
+      margin-top: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .section-header p {
+      font-size: 10px;
+      color: var(--text-soft);
+      max-width: 360px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      position: relative;
+      padding: 10px;
+      background: rgba(255,255,255,0.98);
+      border-radius: 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 26px rgba(15,23,42,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: default;
+      overflow: hidden;
+      transition: var(--transition-fast);
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(240,188,212,0.08), transparent);
+      opacity: 0;
+      transition: var(--transition-fast);
+      pointer-events: none;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-image {
+      height: 110px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fdfbff, #f4f1f8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-sparkle {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,188,212,0.16), transparent);
+      top: -10px;
+      right: -10px;
+      animation: sparkle 3.4s infinite alternate;
+    }
+
+    @keyframes sparkle {
+      0% { opacity: 0.35; transform: scale(1); }
+      100% { opacity: 0.85; transform: scale(1.14); }
+    }
+
+    .product-title {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .product-sub {
+      font-size: 9px;
+      color: var(--text-soft);
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .product-price {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .product-tag {
+      font-size: 8px;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: rgba(248,219,231,0.65);
+      color: #7b6072;
+    }
+
+    .btn-add {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: var(--radius-full);
+      border: none;
+      font-size: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      box-shadow: 0 10px 20px rgba(148,163,253,0.24);
+      transition: var(--transition-fast);
+    }
+
+    .btn-add:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      font-size: 9px;
+      color: var(--text-soft);
+    }
+
+    .info-card {
+      padding: 10px 10px 9px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.98);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 20px rgba(15,23,42,0.04);
+    }
+
+    .info-card h3 {
+      font-size: 11px;
+      margin-bottom: 4px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px 26px;
+      font-size: 9px;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--text-soft);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    /* Cart Sidebar */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.45);
+      display: none;
+      align-items: stretch;
+      justify-content: flex-end;
+      z-index: 80;
+    }
+
+    .cart-overlay.active {
+      display: flex;
+    }
+
+    .cart-panel {
+      width: min(360px, 100%);
+      background: radial-gradient(circle at top, #ffffff, #f4f2f7);
+      box-shadow: -12px 0 35px rgba(15,23,42,0.15);
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: 20px 0 0 20px;
+      border-left: 1px solid var(--border-soft);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-header h3 {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .cart-close {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text-soft);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 9px;
+      margin-top: 4px;
+    }
+
+    .cart-empty {
+      font-size: 9px;
+      color: var(--text-soft);
+      margin-top: 10px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      padding: 6px 7px;
+      background: rgba(255,255,255,0.98);
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      align-items: center;
+    }
+
+    .cart-item-title {
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .cart-item-price {
+      font-size: 9px;
+      color: var(--text-soft);
+    }
+
+    .cart-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 8px;
+      margin-top: 2px;
+    }
+
+    .cart-qty button {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(240,188,212,0.18);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      padding: 0;
+    }
+
+    .cart-qty button:hover {
+      background: rgba(240,188,212,0.32);
+    }
+
+    .cart-remove {
+      font-size: 8px;
+      border: none;
+      background: transparent;
+      color: #f97373;
+      cursor: pointer;
+    }
+
+    .cart-footer {
+      padding-top: 6px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 9px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-total-label {
+      font-weight: 500;
+      font-size: 10px;
+    }
+
+    .cart-total-value {
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .cart-note {
+      font-size: 8px;
+      color: var(--text-soft);
+    }
+
+    .btn-checkout {
+      margin-top: 4px;
+      padding: 8px 10px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition-fast);
+    }
+
+    .btn-checkout:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(148,163,253,0.26);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav {
+        padding-inline: 14px;
+      }
+      main {
+        padding-inline: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-logo">sj</div>
+        <div class="brand-text">
+          <span>simple-jewels.com</span>
+          <span>Minimal, feminine, Montreal-made.</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a data-scroll="#new">New In</a>
+        <a data-scroll="#bestsellers">Bestsellers</a>
+        <a data-scroll="#about">About</a>
+        <a data-scroll="#shipping">Shipping</a>
+        <a data-scroll="#contact">Contact</a>
+      </div>
+
+      <button class="cart-button" id="openCartBtn">
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="hero-label">
+        <span class="icon">✦</span>
+        Curated everyday luxury · Hypoallergenic · Ships from Montreal
+      </div>
+      <h1>
+        Neutral, futuristic & softly feminine
+        <span>jewelry</span> for your daily ritual.
+      </h1>
+      <p>
+        simple-jewels.com is a Montreal-based brand offering tarnish-resistant,
+        nickel-free pieces designed to layer effortlessly with your life —
+        from 9AM lattes to 2AM cabs.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" data-scroll="#new">Shop the edit</button>
+        <button class="btn-ghost" data-scroll="#bestsellers">View bestsellers</button>
+      </div>
+      <div class="hero-meta">
+        <div>✓ Free shipping over $80 CAD (Canada wide)</div>
+        <div>✓ 30-day returns • Secure checkout</div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="hero-card-title">This week's Montreal-picked set</div>
+        <div class="hero-card-main">
+          “Luna Stack”
+          <span class="sub">opal necklace + mini hoops</span>
+        </div>
+        <div class="hero-pills">
+          <div class="hero-pill">Tarnish resistant 18k gold plating</div>
+          <div class="hero-pill">Perfect for everyday wear</div>
+          <div class="hero-pill">Limited drop · while supplies last</div>
+        </div>
+        <div class="hero-badge">
+          <span class="icon">♡</span>
+          4,200+ pieces loved across Canada
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- New In -->
+    <section id="new">
+      <div class="section-header">
+        <h2>New In · Soft Glow Edit</h2>
+        <p>
+         Neutral tones, liquid-metal shine and subtle sparkles designed to stack.
+          All sample prices in CAD and ready to customize.
+        </p>
+      </div>
+      <div class="product-grid" id="newProducts"></div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section id="bestsellers">
+      <div class="section-header">
+        <h2>Bestsellers · Everyday Staples</h2>
+        <p>
+          Your go-to layers: waterproof, hypoallergenic and made to be worn from gym to cocktails.
+        </p>
+      </div>
+      <div class="product-grid" id="bestsellerProducts"></div>
+    </section>
+
+    <!-- Info -->
+    <section id="about">
+      <div class="section-header">
+        <h2>About simple-jewels.com</h2>
+        <p>
+          Born in Montreal, we design ultra-wearable pieces with a futuristic softness:
+          clean lines, neutral tones, and subtle shimmer that feels elevated, never loud.
+        </p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Montreal-based, globally inspired</h3>
+          <p>
+            We operate out of Montreal, QC, and curate modern minimal jewelry influenced by Nordic design,
+            Japanese simplicity and soft feminine aesthetics. All orders are processed in CAD.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Quality & Materials</h3>
+          <p>
+            18k gold plated stainless steel and 925 sterling silver bases, nickel-free & lead-free.
+            Our pieces are designed to resist tarnish with proper care, even with daily wear.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Secure Checkout</h3>
+          <p>
+            We support modern, secure online payments using encrypted checkout (Stripe / major cards).
+            No card details are ever stored on our servers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="shipping">
+      <div class="section-header">
+        <h2>Shipping & Returns</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Shipping</h3>
+          <p>
+            Canada: Free over $80 · Flat $8.90 under. <br/>
+            USA: Flat $12. All duties calculated at checkout (if applicable).
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Returns</h3>
+          <p>
+            30-day returns on unworn items in original packaging. Pierced earrings are final sale
+            for hygiene reasons (except defects).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-header">
+        <h2>Contact & Support</h2>
+        <p>
+          Questions, wholesale, or custom bridal stacks? Reach us and we’ll respond quickly.
+        </p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Email</h3>
+          <p>support@simple-jewels.com</p>
+        </div>
+        <div class="info-card">
+          <h3>Instagram</h3>
+          <p>@simple.jewels.mtl</p>
+        </div>
+        <div class="info-card">
+          <h3>Response time</h3>
+          <p>We typically reply within 24 hours on business days.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3>Your bag</h3>
+        <button class="cart-close" id="closeCartBtn">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-row">
+          <div class="cart-total-label">Subtotal</div>
+          <div class="cart-total-value" id="cartSubtotal">$0.00 CAD</div>
+        </div>
+        <div class="cart-row">
+          <div>Estimated shipping</div>
+          <div id="cartShipping">$0.00</div>
+        </div>
+        <div class="cart-row">
+          <div class="cart-total-label">Total (est.)</div>
+          <div class="cart-total-value" id="cartTotal">$0.00 CAD</div>
+        </div>
+        <div class="cart-note">
+          Taxes & final shipping calculated at secure checkout. Orders ship from Montreal.
+        </div>
+        <button class="btn-checkout" id="checkoutBtn">
+          Proceed to secure checkout
+          <span>↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample products (edit freely)
+    const newInProducts = [
+      {
+        id: "aurora-opal-necklace",
+        name: "Aurora Opal Glow Necklace",
+        subtitle: "14k gold-plated opal pendant on fine chain",
+        price: 68,
+        tag: "New · Limited"
+      },
+      {
+        id: "luna-layered-set",
+        name: "Luna Layered Set",
+        subtitle: "Two neutral chains for soft stacking",
+        price: 82,
+        tag: "Curated Set"
+      },
+      {
+        id: "orbit-cuff",
+        name: "Orbit Sleek Cuff",
+        subtitle: "Minimal open cuff, brushed finish",
+        price: 54,
+        tag: "Everyday"
+      },
+      {
+        id: "halo-pearl-huggies",
+        name: "Halo Pearl Huggies",
+        subtitle: "Tiny freshwater pearls on huggies",
+        price: 46,
+        tag: "New"
+      }
+    ];
+
+    const bestsellerProducts = [
+      {
+        id: "serene-stack-rings",
+        name: "Serene Stack Rings (Set of 3)",
+        subtitle: "Smooth, twisted & pave bands",
+        price: 58,
+        tag: "Bestseller"
+      },
+      {
+        id: "cloud-huggies",
+        name: "Cloud Huggies",
+        subtitle: "Ultra-light huggies for all-day wear",
+        price: 40,
+        tag: "Top Rated"
+      },
+      {
+        id: "vega-chain",
+        name: "Vega Snake Chain",
+        subtitle: "Sleek, reflective, 16\" + 2\" extender",
+        price: 62,
+        tag: "Essential"
+      },
+      {
+        id: "soft-moon-studs",
+        name: "Soft Moon Studs",
+        subtitle: "Delicate crescent studs",
+        price: 32,
+        tag: "Everyday"
+      }
+    ];
+
+    const cart = [];
+
+    function renderProducts(list, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="product-image">
+            <div class="product-sparkle"></div>
+            <div>Futuristic neutral sparkle preview</div>
+          </div>
+          <div class="product-title">${p.name}</div>
+          <div class="product-sub">${p.subtitle}</div>
+          <div class="product-meta">
+            <div class="product-price">$${p.price.toFixed(2)} CAD</div>
+            <div class="product-tag">${p.tag}</div>
+          </div>
+          <button class="btn-add" data-id="${p.id}">
+            <span>＋ Add to bag</span>
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function addToCart(productId) {
+      const product = [...newInProducts, ...bestsellerProducts].find(p => p.id === productId);
+      if (!product) return;
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const cartCountEl = document.getElementById("cartCount");
+      const cartItemsEl = document.getElementById("cartItems");
+      const subtotalEl = document.getElementById("cartSubtotal");
+      const shippingEl = document.getElementById("cartShipping");
+      const totalEl = document.getElementById("cartTotal");
+
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartCountEl.textContent = count;
+
+      if (count === 0) {
+        cartItemsEl.innerHTML = `<div class="cart-empty">Your bag is feeling a little minimal — add a piece to start your stack.</div>`;
+        subtotalEl.textContent = "$0.00 CAD";
+        shippingEl.textContent = "$0.00";
+        totalEl.textContent = "$0.00 CAD";
+        return;
+      }
+
+      cartItemsEl.innerHTML = "";
+      let subtotal = 0;
+      cart.forEach(item => {
+        const line = item.price * item.qty;
+        subtotal += line;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <div>
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-price">$${item.price.toFixed(2)} CAD</div>
+            <div class="cart-qty">
+              <button data-action="minus" data-id="${item.id}">-</button>
+              <span>${item.qty}</span>
+              <button data-action="plus" data-id="${item.id}">+</button>
+              <button class="cart-remove" data-action="remove" data-id="${item.id}">remove</button>
+            </div>
+          </div>
+          <div class="cart-item-line">
+            $${line.toFixed(2)}
+          </div>
+        `;
+        cartItemsEl.appendChild(div);
+      });
+
+      const shipping = subtotal >= 80 ? 0 : (subtotal === 0 ? 0 : 8.9);
+      const total = subtotal + shipping;
+
+      subtotalEl.textContent = `$${subtotal.toFixed(2)} CAD`;
+      shippingEl.textContent = shipping === 0 ? "Free" : `$${shipping.toFixed(2)} CAD`;
+      totalEl.textContent = `$${total.toFixed(2)} CAD`;
+    }
+
+    function openCart() {
+      document.getElementById("cartOverlay").classList.add("active");
+    }
+
+    function closeCart() {
+      document.getElementById("cartOverlay").classList.remove("active");
+    }
+
+    function handleCartClick(e) {
+      const btn = e.target;
+      const action = btn.getAttribute("data-action");
+      const id = btn.getAttribute("data-id");
+      if (!action || !id) return;
+
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+
+      if (action === "plus") {
+        item.qty += 1;
+      } else if (action === "minus") {
+        item.qty = Math.max(1, item.qty - 1);
+      } else if (action === "remove") {
+        const idx = cart.findIndex(i => i.id === id);
+        if (idx > -1) cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    // Replace this URL once you create a Stripe Payment Link
+    const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test_payment_link_example";
+
+    function handleCheckout() {
+      if (cart.length === 0) {
+        alert("Your bag is empty. Add something pretty first ✨");
+        return;
+      }
+
+      /*
+       REAL CHECKOUT SETUP (no backend, easy mode):
+
+       1. Create a free Stripe account.
+       2. In Stripe Dashboard → Payment Links:
+          - Make a Payment Link for your “Simple Jewels Checkout”.
+          - You can use generic items or specific SKUs.
+       3. Copy the Payment Link URL and paste it below as STRIPE_PAYMENT_LINK.
+
+       When customers click “Proceed to secure checkout”, they’ll be redirected
+       to your real Stripe-hosted checkout page where payment is processed securely.
+      */
+
+      if (!STRIPE_PAYMENT_LINK || STRIPE_PAYMENT_LINK.includes("test_payment_link_example")) {
+        alert("Checkout link not configured yet. Add your Stripe Payment Link URL in the code.");
+        return;
+      }
+
+      // Optionally: store cart locally for your reference / thank-you page
+      localStorage.setItem("sj_cart_snapshot", JSON.stringify(cart));
+      window.location.href = STRIPE_PAYMENT_LINK;
+    }
+
+    // Smooth scroll
+    function bindScrollLinks() {
+      document.querySelectorAll("[data-scroll]").forEach(link => {
+        link.addEventListener("click", () => {
+          const target = document.querySelector(link.getAttribute("data-scroll"));
+          if (!target) return;
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: "smooth"
+          });
+        });
+      });
+    }
+
+    // Init
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProducts(newInProducts, "newProducts");
+      renderProducts(bestsellerProducts, "bestsellerProducts");
+      updateCartUI();
+      bindScrollLinks();
+
+      document.body.addEventListener("click", (e) => {
+        if (e.target.matches(".btn-add")) {
+          addToCart(e.target.getAttribute("data-id"));
+          openCart();
+        }
+      });
+
+      document.getElementById("openCartBtn").addEventListener("click", openCart);
+      document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+      document.getElementById("cartOverlay").addEventListener("click", (e) => {
+        if (e.target.id === "cartOverlay") closeCart();
+      });
+      document.getElementById("cartItems").addEventListener("click", handleCartClick);
+      document.getElementById("checkoutBtn").addEventListener("click", handleCheckout);
+    });
+  </script>
+</body>
+</html>
